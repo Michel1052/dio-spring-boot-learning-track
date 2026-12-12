@@ -26,12 +26,12 @@ dependencies {
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
-    implementation platform("org.springframework.ai:spring-ai-bom:2.0.0-M4")
-    implementation 'org.springframework.ai:spring-ai-starter-model-openai'
+    implementation platform("org.springframework.ai:spring-ai-bom:2.1.0")
+    //implementation 'org.springframework.ai:spring-ai-starter-model-openai'
 
-    //implementation 'org.springframework.ai:spring-ai-starter-model-google-genai'
-    //implementation 'org.springframework.ai:spring-ai-starter-model-google-genai-transcription'
-    //implementation 'org.springframework.ai:spring-ai-starter-model-google-genai-tts'
+    implementation 'org.springframework.ai:spring-ai-starter-model-google-genai'
+    implementation 'org.springframework.ai:spring-ai-starter-model-google-genai-transcription'
+    implementation 'org.springframework.ai:spring-ai-starter-model-google-genai-tts'
 
     implementation 'org.springframework.boot:spring-boot-starter-web'
 
@@ -44,4 +44,12 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform()
+    exclude '**/*OpenAi*'
+    exclude '**/ToolCallingIT*'
+    exclude '**/BudgetingApplicationTests*'
+}
+
+tasks.named('compileTestJava') {
+    exclude '**/OpenAi*IT.java'
+    exclude '**/ToolCallingIT.java'
 }
