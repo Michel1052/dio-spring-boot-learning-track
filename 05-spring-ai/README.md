@@ -8,6 +8,11 @@ The project integrates Google Gemini to process voice commands, create and query
 
 The goal is to integrate AI capabilities without bypassing domain and use case boundaries.
 
+As an additional project evolution, two unit test classes were created to validate the main transaction operations:
+
+- `TransactionTest`: validates the transaction domain rules, including descriptions, amounts, and categories.
+- `PersistTransactionUseCaseTest`: verifies that valid transactions are persisted and invalid transactions are rejected before reaching the repository.
+
 ## Code Context
 
 The project processes voice commands to create and query financial transactions.
